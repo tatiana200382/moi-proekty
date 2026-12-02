@@ -42,3 +42,7 @@ rm ~/Library/LaunchAgents/ru.silversong.chrome-cdp.plist
 - Chrome под launchd, PID 2624; CDP 9224 отвечает.
 - `kickstart -k`: PID 2563 → 2624, служба снова running.
 - Память с Handy и Chrome — 14 ГБ занято, ~1,4 ГБ свободно; своп 0.
+
+## Поправка 02.12, 04:40
+
+Служба была `not running` (last exit 0), после `kickstart` появился orphan Chrome и цикл `exit 21`. Сделал `bootout`, погасил orphan-процессы, загрузил заново: сейчас `running`, PID 42526, CDP 9224 отвечает, `last exit = never`. Если снова остановится — поменять `KeepAlive` на постоянный.
