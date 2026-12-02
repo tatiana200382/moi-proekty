@@ -33,6 +33,12 @@ launchctl bootout gui/$(id -u)/ru.silversong.awake
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/ru.silversong.awake.plist
 ```
 
+## Изолированный тест (02.12.2026)
+
+- Временный LaunchAgent `ru.silversong.test.awake` с `caffeinate -i -m -s` (без `-d`), отдельная метка; загрузил через `launchctl bootstrap`, PID 54239.
+- `pmset -g assertions`: `PreventUserIdleSystemSleep`, `PreventSystemSleep`, `PreventDiskIdle`; `PreventUserIdleDisplaySleep` — 0; `displaysleep 10` без запрета.
+- `launchctl bootout` → процесса и assertion нет; временный plist удалён. Рабочий `ru.silversong.awake` не менял.
+
 ## Результат (02.12, 04:35)
 
 - Плагин изменён, бэкап: `ru.silversong.awake.plist.bak-20261202-0500`.

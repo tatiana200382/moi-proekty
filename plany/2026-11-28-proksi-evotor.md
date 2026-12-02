@@ -37,6 +37,13 @@ while IFS= read -r d; do [ -n "$d" ] && DOMAINS+=("$d"); done < plany/2026-11-28
 networksetup -setproxybypassdomains Wi-Fi "${DOMAINS[@]}"
 ```
 
+## Изолированный тест (02.12.2026)
+
+- Проверял в отдельном временном Chrome (порт 9333, профиль `/tmp/chrome-evotor-test`), не в рабочем браузере: `--proxy-server=http://127.0.0.1:8118 --proxy-bypass-list='*.evotor.ru;evotor.ru'`.
+- Через CDP открыл `https://market.evotor.ru/`: документ загрузился с `185.170.207.146` (напрямую); `chat-client.evotor.ru` — `185.170.207.103`; `mc.yandex.com` — через прокси `127.0.0.1`.
+- Контроль: `curl -x http://127.0.0.1:8118 https://api.ipify.org` → `2.31.104.44`; `curl --noproxy '*'` → `188.242.157.159`.
+- Рабочий список bypass и системный прокси не менял; временный Chrome и профиль удалены.
+
 ## Результат (28.11, 13:50)
 
 - Список: 75 записей; добавлены `evotor.ru`, `*.evotor.ru`, `эвотор.рф` и его поддомены.

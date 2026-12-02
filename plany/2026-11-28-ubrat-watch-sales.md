@@ -40,6 +40,13 @@ osascript -e 'tell application "System Events" to make login item at end with pr
 
 После перезагрузки Chrome 9224 больше не стартует сам: раньше его поднимал этот цикл. Если Flowwow нужен на автопилоте — добавить отдельный автозапуск Chrome без цикла заявок.
 
+## Изолированный тест (02.12.2026)
+
+- Скопировал `watch-sales.command` и `run.sh` во временный каталог; `run.sh` заменил на dummy `sleep 2`, реальный сбор не запускал.
+- Копия создала `watch.pid`; второй запуск ответил «Отдел продаж уже работает (PID …)» — защита от дубля работает.
+- `SIGTERM` → процесса нет, дочерний dummy остановлен, `watch.pid` удалён; посторонние процессы не тронуты.
+- Текущие login items: Handy, Google Drive; `watch-sales.command` отсутствует; реальный `watch.pid` нет.
+
 ## Результат (28.11, 04:36)
 
 - Login item `watch-sales.command` удалён; остались Comet, Handy, Google Drive.
